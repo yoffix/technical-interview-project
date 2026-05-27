@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { createApiNotFoundError } from './app.js';
 import {
   getAvailability,
   hasOverlap,
@@ -50,5 +51,17 @@ describe('hasOverlap', () => {
     );
 
     expect(response.available).toBe(true);
+  });
+});
+
+describe('API errors', () => {
+  it('builds a JSON-friendly 404 error for unknown API routes', () => {
+    const error = createApiNotFoundError('GET', '/api/unknown');
+
+    expect(error.status).toBe(404);
+    expect(error.payload).toEqual({
+      code: 'NOT_FOUND',
+      message: 'API route not found: GET /api/unknown',
+    });
   });
 });

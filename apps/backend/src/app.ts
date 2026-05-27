@@ -18,29 +18,37 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const frontendDist = path.resolve(__dirname, '../../frontend/dist');
 
+export function createApiNotFoundError(method: string, url: string) {
+  return new ApiError(404, {
+    code: 'NOT_FOUND',
+    message: `API route not found: ${method} ${url}`,
+  });
+}
+
 export function createApp() {
   const app = express();
+  const api = express.Router();
 
   app.use(cors());
   app.use(express.json());
 
-  app.get('/health', (_request, response) => {
+  api.get('/health', (_request, response) => {
     response.json({ status: 'ok' });
   });
 
-  app.get('/employees', (_request, response) => {
+  api.get('/employees', (_request, response) => {
     response.json(db.employees);
   });
 
-  app.get('/rooms', (_request, response) => {
+  api.get('/rooms', (_request, response) => {
     response.json(db.rooms);
   });
 
-  app.get('/bookings', (_request, response) => {
+  api.get('/bookings', (_request, response) => {
     response.json(listBookings());
   });
 
-  app.post('/bookings', async (request, response) => {
+  api.post('/bookings', async (request, response) => {
     const scenario = process.env.INTERVIEW_SCENARIO ?? 'baseline';
 
     if (scenario === 'scenario-2') {
@@ -51,12 +59,12 @@ export function createApp() {
     response.status(201).json(booking);
   });
 
-  app.delete('/bookings/:id', (request, response) => {
+  api.delete('/bookings/:id', (request, response) => {
     const booking = cancelBooking(request.params.id);
     response.json(booking);
   });
 
-  app.get('/availability', (request, response) => {
+  api.get('/availability', (request, response) => {
     const roomId = String(request.query.roomId ?? '');
     const startTime = String(request.query.startTime ?? '');
     const endTime = String(request.query.endTime ?? '');
@@ -79,6 +87,12 @@ export function createApp() {
     response.json(getAvailability(roomId, startTime, endTime));
   });
 
+  api.use((request, _response, next) => {
+    next(createApiNotFoundError(request.method, request.originalUrl));
+  });
+
+  app.use('/api', api);
+
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static(frontendDist));
     app.get('*', (_request, response) => {
@@ -87,7 +101,14 @@ export function createApp() {
   }
 
   app.use(
-    (error: unknown, _request: express.Request, response: express.Response) => {
+    (
+      error: unknown,
+      _request: express.Request,
+      response: express.Response,
+      next: express.NextFunction,
+    ) => {
+      void next;
+
       if (error instanceof ApiError) {
         return response.status(error.status).json(error.payload);
       }
