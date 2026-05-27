@@ -1,0 +1,96 @@
+.card {
+  background: rgba(255, 252, 247, 0.92);
+  border: 1px solid rgba(74, 67, 56, 0.12);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(78, 58, 29, 0.08);
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  color: #6b5c4d;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid rgba(88, 72, 54, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: white;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.primaryButton,
+.secondaryButton,
+.dangerButton {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: #b44b2a;
+  color: white;
+}
+
+.secondaryButton {
+  background: #e8dccd;
+}
+
+.dangerButton {
+  background: #952f2f;
+  color: white;
+}
+
+.error {
+  color: #8b2323;
+}
+
+.success {
+  color: #17613f;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.listItem {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(75, 63, 49, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 840px) {
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+}
