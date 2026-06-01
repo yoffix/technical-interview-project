@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+jspm_packages/
+web_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+.output/
+.next/
+.nuxt/
+out/
+.svelte-kit/
+.vite/
+coverage/
+.nyc_output/
+*.lcov
+
+# TypeScript and tool caches
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.cache/
+.parcel-cache/
+.temp/
+
+# Logs and diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+*.pid
+*.pid.lock
+*.seed
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor and OS files
+.idea/
+.DS_Store
+Thumbs.db
+.vscode-test/
+
+# Media and temporary session artifacts
+screenshots/
+videos/
+recordings/
+candidate-recordings/
+tmp/
+temp/
+*.mp4
+*.mov
+*.webm
+
+# Private local materials
+internal/
+private/
+.private/
+review-kit/
+notes-local/
+
+# Package manager files
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.yarn-integrity
+
+# Vite generated timestamp files
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*

@@ -1,0 +1,66 @@
+.shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(220, 132, 95, 0.24),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #f8f3ec 0%, #efe7dc 100%);
+  color: #1f2421;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 24px;
+  background: rgba(255, 250, 244, 0.75);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(85, 76, 60, 0.12);
+}
+
+.kicker {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #936247;
+  font-size: 0.75rem;
+}
+
+.copy {
+  color: #5b594f;
+  line-height: 1.5;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav a {
+  color: #31403a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav a[aria-current='page'] {
+  color: #b44b2a;
+}
+
+.content {
+  padding: 32px;
+}
+
+@media (max-width: 840px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    padding: 20px;
+  }
+}
